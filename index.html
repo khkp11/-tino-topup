@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TINO TOPUP 🔥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Kantumruy Pro', sans-serif; background: #0b0f1a; color: white; text-align: center; }
+        header { background: linear-gradient(90deg, #ff0000, #990000); padding: 25px; font-size: 26px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .container { max-width: 480px; margin: auto; padding: 20px; }
+        .card { background: #161b2d; border-radius: 20px; padding: 25px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.1); text-align: left; transition: 0.3s; }
+        h3 { margin-top: 0; color: #ff4d4d; border-bottom: 1px solid #2d3748; padding-bottom: 10px; }
+        label { font-size: 14px; color: #aaa; }
+        input { width: 100%; padding: 14px; margin-top: 8px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #2d3748; background: #0b0f1a; color: white; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 16px; background: linear-gradient(90deg, #ff0000, #cc0000); color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(255, 0, 0, 0.2); }
+        button:active { transform: scale(0.98); }
+        button:disabled { background: #555; cursor: not-allowed; }
+        .qr-area { text-align: center; }
+        .qr-area img { width: 100%; max-width: 280px; border-radius: 15px; border: 5px solid white; margin-top: 15px; }
+        .footer-note { font-size: 12px; text-align: center; color: #888; margin-top: 15px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<header>TINO TOPUP 🔥</header>
+
+<div class="container">
+    <!-- Free Fire -->
+    <div class="card">
+        <h3>🎮 បញ្ចូល Free Fire</h3>
+        <label>Player UID</label>
+        <input type="number" id="ff_uid" placeholder="បញ្ជាក់ UID">
+        <label>ចំនួន Diamond (65💎 = $1)</label>
+        <input type="number" id="ff_qty" placeholder="ឧទាហរណ៍៖ 65">
+        <button id="btn-ff" onclick="sendOrder('Free Fire')">កម្ម៉ង់ឥឡូវនេះ</button>
+    </div>
+
+    <!-- MLBB -->
+    <div class="card">
+        <h3>🎮 បញ្ចូល MLBB</h3>
+        <label>User ID</label>
+        <input type="number" id="ml_uid" placeholder="ឧទាហរណ៍៖ 12345678">
+        <label>Zone ID</label>
+        <input type="number" id="ml_zone" placeholder="ឧទាហរណ៍៖ 1234">
+        <label>ចំនួន Diamond</label>
+        <input type="number" id="ml_qty" placeholder="បញ្ជាក់ចំនួន">
+        <button id="btn-ml" onclick="sendOrder('MLBB')">កម្ម៉ង់ឥឡូវនេះ</button>
+    </div>
+
+    <!-- QR Payment -->
+    <div class="card qr-area">
+        <h3>💳 ស្កេនបង់ប្រាក់តាម QR</h3>
+        <p style="font-size: 14px; color: #aaa;">ស្កេនបង់ប្រាក់រួច ចុចប៊ូតុង "កម្ម៉ង់" ខាងលើ</p>
+        <img src="https://i.ibb.co/rfpK5KQf/qr-code.png" alt="Payment QR">
+        <div class="footer-note">
+            ⚠️ បញ្ជាក់៖ រាល់ការបញ្ចូលនឹងប្រើពេល 5-15 នាទី។<br>
+            សូមពិនិត្យព័ត៌មានឱ្យបានត្រឹមត្រូវមុនពេលផ្ញើ!
+        </div>
+    </div>
+</div>
+
+<script>
+    async function sendOrder(game) {
+        // បញ្ចូលព័ត៌មាន Bot របស់អ្នកដោយស្វ័យប្រវត្តិ
+        const botToken = "8650945866:AAHBTiggyLXay6AA8D4P1mPp2cPqcReyteI";[cite: 1]
+        const chatId = "5679473298";[cite: 1]
+
+        let text = `🚀 *ការកម្ម៉ង់ថ្មី: ${game}* 🚀\n\n`;
+        const btn = game === 'Free Fire' ? document.getElementById('btn-ff') : document.getElementById('btn-ml');
+
+        if(game === 'Free Fire') {
+            const uid = document.getElementById('ff_uid').value.trim();
+            const qty = document.getElementById('ff_qty').value.trim();
+            if(!uid || !qty) return alert("❌ សូមបំពេញព័ត៌មាន Free Fire ឲ្យគ្រប់!");
+            text += `👤 *UID:* \`${uid}\`\n💎 *ចំនួន:* ${qty} 💎`;
+        } else {
+            const uid = document.getElementById('ml_uid').value.trim();
+            const zone = document.getElementById('ml_zone').value.trim();
+            const qty = document.getElementById('ml_qty').value.trim();
+            if(!uid || !zone || !qty) return alert("❌ សូមបំពេញព័ត៌មាន MLBB ឲ្យគ្រប់!");
+            text += `👤 *ID:* \`${uid}\` (${zone})\n💎 *ចំនួន:* ${qty} 💎`;
+        }
+
+        text += `\n\n⏳ *ស្ថានភាព:* រង់ចាំការពិនិត្យទឹកប្រាក់`;
+
+        // ប្តូរស្ថានភាពប៊ូតុង
+        btn.disabled = true;
+        btn.innerText = "⏳ កំពុងផ្ញើ...";
+
+        try {
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: text,
+                    parse_mode: "Markdown"
+                })
+            });
+
+            if(res.ok) {
+                alert("✅ ការកម្ម៉ង់ជោគជ័យ! សូមរង់ចាំការបញ្ចូលពី Admin។");
+                document.querySelectorAll('input').forEach(i => i.value = '');
+            } else {
+                alert("❌ បរាជ័យ! សូមពិនិត្យមើល Bot របស់អ្នក។");
+            }
+        } catch (e) {
+            alert("❌ មានបញ្ហាបណ្តាញ!");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "កម្ម៉ង់ឥឡូវនេះ";
+        }
+    }
+</script>
+
+</body>
+</html>
